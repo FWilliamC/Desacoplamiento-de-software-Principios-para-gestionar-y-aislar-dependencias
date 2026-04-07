@@ -47,4 +47,4 @@ Si quieres ver el sistema en acción:
 2. Asegúrate de tener Python 3.x instalado.
 3. Ejecuta el archivo principal desde tu terminal:
    ```bash
-   python ejercicio1.py
+   (https://github.com/FWilliamC/Desacoplamiento-de-software-Principios-para-gestionar-y-aislar-dependencias/blob/main/ProyectoIprograIV.py)
