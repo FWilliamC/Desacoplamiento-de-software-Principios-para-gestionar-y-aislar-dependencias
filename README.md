@@ -1,55 +1,50 @@
-
-# Proyecto 1:  "NutriUTP" 
+# Proyecto 1: "NutriUTP" 
 **Desacoplamiento de software: Principios para gestionar y aislar dependencias.**
 
 * **Materia:** Programación 4
 * **Docente:** Alejandro Rodas Vásquez
 * **Universidad:** Universidad Tecnológica de Pereira (UTP)
 * **Fecha:** 13 de marzo de 2026
-
-**Autores:**
-* [Franco William Cuastumal]
-  
+* **Estudiante:** Franco William Cuastimal 
 
 ---
 
-##  Descripción del Proyecto
-NutriUTP es un software diseñado para la cafetería estudiantil, encargado de administrar la entrega de almuerzos diarios, la gestión de un menú dinámico y el procesamiento de subsidios socioeconómicos. 
+##  ¿De qué trata este proyecto?
 
-El reto principal resuelto en este proyecto es el **desacoplamiento**. El sistema está diseñado para que los futuros cambios en las reglas de negocio (como nuevos ingredientes o diferentes porcentajes de subsidio) no obliguen a reescribir el código base, garantizando un software fácil de mantener y evolucionar.
+Para este primer reto, desarrollé NutriUTP, un sistema para la cafetería de la universidad que organiza los almuerzos diarios, maneja un menú que cambia cada día (siempre con una opción vegetariana) y calcula los subsidios socioeconómicos. 
+
+El verdadero objetivo de este diseño no era solo hacer que funcionara, sino lograr un buen **desacoplamiento**. Diseñé el sistema pensando en el futuro: si el día de mañana la universidad cambia las reglas de los subsidios o los ingredientes de un plato, no tendré que reescribir todo el código base. Todo está aislado para que el software sea fácil de mantener y evolucionar.
 
 ---
 
-##  Principios de Diseño Aplicados
+##  ¿Cómo apliqué los principios de diseño?
 
-Para lograr el nivel de desacoplamiento requerido, se implementaron los siguientes principios:
+Para cumplir con los requerimientos del proyecto y lograr que el código fuera realmente mantenible, apliqué estos conceptos:
 
 ### 1. Principio de Responsabilidad Única (SRP)
-Cada clase tiene una sola razón para cambiar:
-* `Plato`: Solo maneja la información de la comida.
-* `MenuDia`: Solo gestiona qué platos están disponibles hoy.
-* `Comensal`: Solo maneja el perfil del usuario y aísla la lógica matemática compleja (*scary math*) del cálculo de descuentos.
-* `ProcesadorVenta`: Solo coordina la transacción, delegando el formato visual del recibo a métodos privados específicos.
+Me aseguré de que cada clase tuviera una sola razón para cambiar, dándole un único trabajo a cada una:
+* `Plato`: Se encarga exclusivamente de la información de la comida.
+* `MenuDia`: Su único trabajo es organizar la oferta gastronómica de la fecha.
+* `Comensal`: Administra el perfil del usuario. Aquí decidí aislar toda la lógica matemática de los descuentos (esa "scary math") para evitar que esos cálculos contaminen a otras clases.
+* `ProcesadorVenta`: Solo coordina el pago y la generación del tiquete, delegando la parte visual (cómo se ve el recibo) a métodos privados.
 
 ### 2. Inyección de Dependencias
-En la clase `ProcesadorVenta`, el método `generar_tiquete(comensal, plato)` no instancia (no crea) objetos internamente. Recibe a los colaboradores `Estudiante` y `Plato` desde el exterior. Esto permite que el procesador de pagos funcione con cualquier objeto sin importar cómo fue creado, manteniendo el sistema **ligeramente acoplado**.
+En mi clase `ProcesadorVenta`, el método `generar_tiquete` no crea a los estudiantes ni a los platos internamente. En su lugar, los recibe ya instanciados como colaboradores externos. Esto permite que mi procesador de pagos quede **ligeramente acoplado**: funciona perfectamente con cualquier objeto que entienda los mensajes de precio y descuento, sin importar cómo fue creado.
 
 ### 3. Encapsulamiento y Ocultación de Información
-Se protegieron los datos internos de las clases para depender de su comportamiento y no de su estructura.
-* La clase `MenuDia` oculta la lista de platos tras el atributo protegido `_opciones`.
-* Para acceder al valor de un plato, se invoca el método `precio()` en lugar de acceder directamente a la variable `_precio_base`.
+Protegí los datos internos para que el sistema dependa del comportamiento de las clases y no de cómo guardé la información. Por ejemplo, en `MenuDia`, la lista de platos está oculta bajo el atributo protegido `_opciones`. Además, para obtener el valor de un plato, el sistema invoca el método `precio()` en lugar de leer variables directamente.
 
 ### 4. Aislamiento de Sistemas Externos
-Se creó el método `validar_pago()` dentro del procesador de ventas como un *wrapper* (envoltorio). Si en el futuro la UTP cambia su API o sistema de tesorería, la lógica central de la cafetería no se verá afectada.
+Añadí un método `validar_pago()` que funciona como un escudo (*wrapper*). Si en el futuro la tesorería de la UTP cambia su sistema o su forma de validar pagos, solo tendré que modificar ese método en específico, dejando la lógica central de la cafetería totalmente intacta.
 
 ---
 
-##  Cómo ejecutar el proyecto
+##  ¿Cómo ejecutar el proyecto?
 
-1. Clona este repositorio en tu máquina local.
+Si quieres ver el sistema en acción:
+
+1. Clona este repositorio en tu equipo local.
 2. Asegúrate de tener Python 3.x instalado.
-3. Ejecuta el archivo principal desde la terminal:
+3. Ejecuta el archivo principal desde tu terminal:
    ```bash
-   
-
-
+   python ejercicio1.py
